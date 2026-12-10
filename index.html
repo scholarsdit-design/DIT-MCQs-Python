@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIT Part-I | Programming (Python) Quiz (100 MCQs)</title>
+<style>
+:root{--navy:#0f2a43;--teal:#0f766e;--teal-soft:#e6f4f1;--gold:#f5b942;--bg:#f3f6f8;--card:#fff;--text:#1c2b39;--muted:#5b6b7a;--line:#dbe3ea;--ok:#157347;--ok-bg:#e3f5ea;--bad:#b42318;--bad-bg:#fdeceb;--skip:#8a5a00;--skip-bg:#fff4d9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;text-align:center;padding:36px 16px 30px;border-bottom:5px solid var(--gold)}
+header h1{font-size:clamp(1.5rem,4vw,2.2rem)}
+header p{opacity:.9;margin-top:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 16px}
+.bar div{max-width:800px;margin:auto}
+.track{height:8px;background:#ffffff2e;border-radius:9px;margin-top:6px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+main{max-width:832px;margin:auto;padding:20px 16px 50px}
+.box,.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #0f2a430d}
+.box label{font-weight:600}
+input[type=text]{width:100%;margin-top:6px;padding:11px;border:2px solid var(--line);border-radius:9px;font-size:1rem}
+h2{color:var(--navy);margin:28px 0 14px;padding-left:12px;border-left:6px solid var(--gold);font-size:1.25rem}
+.q h3{font-size:1.02rem;margin-bottom:12px}
+.num{display:inline-block;background:var(--teal);color:#fff;border-radius:7px;padding:1px 9px;margin-right:8px;font-size:.88rem}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--teal)}
+.opt input{margin-top:4px;accent-color:var(--teal)}
+.opt:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 28px;cursor:pointer;background:var(--gold);color:var(--navy)}
+button:hover{filter:brightness(1.06)}
+button.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+#result{display:none;text-align:center;border-top:6px solid var(--gold)}
+#score{font-size:3rem;font-weight:800;color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.stat{border-radius:10px;padding:10px;background:var(--bg)}
+.stat b{display:block;font-size:1.6rem}
+.good{background:var(--ok-bg);color:var(--ok)}.wrong{background:var(--bad-bg);color:var(--bad)}.skip{background:var(--skip-bg);color:var(--skip)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.done .opt{cursor:default}
+.done .opt:hover{border-color:var(--line)}
+.done .opt.right,.done .opt.right:hover{border-color:var(--ok);background:var(--ok-bg)}
+.done .opt.mine-wrong,.done .opt.mine-wrong:hover{border-color:var(--bad);background:var(--bad-bg)}
+.fb{margin-top:12px;border-radius:9px;padding:10px 12px;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 30px}
+@media print{.bar,.actions{display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Programming Quiz</h1>
+<p>DIT Part-I · Introduction to Programming (Python) · 100 MCQs</p>
+</header>
+<div class="bar"><div><span id="progress">Attempted 0 of 100</span><div class="track"><div id="fill"></div></div></div></div>
+<main>
+<section class="box" id="result" aria-live="polite"></section>
+<div class="box" id="intro">
+<label for="name">Student name (optional)</label>
+<input type="text" id="name" autocomplete="name" placeholder="Write your name">
+<p style="color:var(--muted);margin-top:10px">Each question carries 1 mark. No negative marking. Press <b>Submit Quiz</b> at the end to see your result.</p>
+</div>
+<noscript><div class="box">Please turn on JavaScript to take this quiz.</div></noscript>
+<form id="quiz"></form>
+<div class="actions">
+<button type="button" id="submit">Submit Quiz</button>
+<button type="button" class="alt" id="retry" hidden>Try Again</button>
+</div>
+</main>
+<footer>Practice quiz based on the PBTE DIT Part-I Introduction to Programming model paper (2026). Not an official board paper.</footer>
+<script>
+const SECTIONS = [
+[
+"Introduction to Programming",
+[
+[
+"A program is:",
+"A set of instructions for a computer",
+"A hardware device",
+"A type of cable",
+"A computer cabinet"
+],
+[
+"Which is the lowest-level programming language?",
+"Machine language",
+"Assembly language",
+"Python",
+"Java"
+],
+[
+"Machine language consists of:",
+"Binary digits 0 and 1",
+"English sentences",
+"Mnemonics",
+"Pictures and icons"
+],
+[
+"Assembly language uses:",
+"Mnemonics",
+"Only binary digits",
+"Full English sentences",
+"Graphics"
+],
+[
+"Which program converts assembly language into machine code?",
+"Assembler",
+"Compiler",
+"Interpreter",
+"Editor"
+],
+[
+"Python is a:",
+"High-level language",
+"Machine language",
+"Assembly language",
+"Hardware description code"
+],
+[
+"A step-by-step solution of a problem is called:",
+"An algorithm",
+"A compiler",
+"A variable",
+"A library"
+],
+[
+"A program that translates the whole source code at once is a:",
+"Compiler",
+"Interpreter",
+"Debugger",
+"Browser"
+],
+[
+"Which translator executes a program line by line?",
+"Interpreter",
+"Compiler",
+"Assembler",
+"Linker"
+],
+[
+"Python was created by:",
+"Guido van Rossum",
+"Dennis Ritchie",
+"James Gosling",
+"Bjarne Stroustrup"
+]
+]
+],
+[
+"Getting Started with Python",
+[
+[
+"Which IDE is recommended in the DIT Python syllabus?",
+"PyCharm",
+"NetBeans",
+"Turbo C++",
+"Android Studio"
+],
+[
+"The usual file extension of a Python script is:",
+".py",
+".python",
+".pt",
+".exe"
+],
+[
+"Which statement correctly prints Hello World?",
+"print(\"Hello World\")",
+"echo \"Hello World\"",
+"printf(\"Hello World\");",
+"Print Hello World"
+],
+[
+"Which symbol starts a single-line comment in Python?",
+"#",
+"//",
+"--",
+"<!--"
+],
+[
+"Python normally shows which lines belong to a block by using:",
+"Indentation",
+"Curly braces",
+"BEGIN and END",
+"Semicolons"
+],
+[
+"Breaking the grammar rules of Python causes a:",
+"Syntax error",
+"Logical error",
+"Runtime error",
+"Hardware error"
+],
+[
+"A program runs without any message but gives a wrong answer. This is a:",
+"Logical error",
+"Syntax error",
+"Runtime error",
+"Installation error"
+],
+[
+"Dividing a number by zero while the program is running causes a:",
+"Runtime error",
+"Syntax error",
+"Logical error",
+"Comment error"
+],
+[
+"Finding and removing errors from a program is called:",
+"Debugging",
+"Compiling",
+"Formatting",
+"Booting"
+],
+[
+"Which function takes input from the user?",
+"input()",
+"print()",
+"type()",
+"len()"
+]
+]
+],
+[
+"Variables and Operators",
+[
+[
+"A variable is used to:",
+"Store data",
+"Draw a window",
+"Add comments",
+"Install Python"
+],
+[
+"Which is a valid variable name?",
+"name_1",
+"1name",
+"name-1",
+"@name"
+],
+[
+"Which operator assigns a value to a variable?",
+"=",
+"==",
+"!=",
+":"
+],
+[
+"Which function tells the data type of a value?",
+"type()",
+"str()",
+"print()",
+"len()"
+],
+[
+"Which operator is used for exponent (power)?",
+"**",
+"^",
+"//",
+"%"
+],
+[
+"What is the output of print(2 ** 3)?",
+"8",
+"6",
+"9",
+"23"
+],
+[
+"What is the output of print(10 / 4)?",
+"2.5",
+"2",
+"2.0",
+"3"
+],
+[
+"What does int(\"25\") do?",
+"Converts the string to the integer 25",
+"Converts 25 into a list",
+"Prints the data type",
+"Raises a syntax error"
+],
+[
+"Which is the logical AND operator in Python?",
+"and",
+"&&",
+"AND",
+"+"
+],
+[
+"What is the output of print(5 != 5)?",
+"False",
+"True",
+"0",
+"Error"
+]
+]
+],
+[
+"Strings",
+[
+[
+"A string is written inside:",
+"Quotation marks",
+"Curly braces",
+"Square brackets",
+"Angle brackets"
+],
+[
+"What is the output of print(\"Pak\" + \"istan\")?",
+"Pakistan",
+"Pak istan",
+"Pak+istan",
+"Error"
+],
+[
+"What is the output of print(\"Ha\" * 3)?",
+"HaHaHa",
+"Ha3",
+"Ha Ha Ha",
+"Error"
+],
+[
+"What does len(\"Python\") return?",
+"6",
+"5",
+"7",
+"1"
+],
+[
+"What is the output of print(\"dit\".upper())?",
+"DIT",
+"Dit",
+"dit",
+"Error"
+],
+[
+"What is the output of print(\"DIT\".lower())?",
+"dit",
+"DIT",
+"Dit",
+"diT"
+],
+[
+"What is the output of print(\"computer science\".capitalize())?",
+"Computer science",
+"Computer Science",
+"COMPUTER SCIENCE",
+"computer science"
+],
+[
+"Which method removes spaces from both ends of a string?",
+"strip()",
+"replace()",
+"lower()",
+"endswith()"
+],
+[
+"What is the output of print(\"cat\".replace(\"c\",\"b\"))?",
+"bat",
+"cat",
+"cab",
+"cbat"
+],
+[
+"What does \"Lahore\".startswith(\"La\") return?",
+"True",
+"False",
+"La",
+"0"
+]
+]
+],
+[
+"Lists",
+[
+[
+"A list in Python is written with:",
+"Square brackets",
+"Parentheses only",
+"Angle brackets",
+"Quotation marks"
+],
+[
+"Indexing of a list starts from:",
+"0",
+"1",
+"-1",
+"2"
+],
+[
+"If x = [10, 20, 30], what is x[1]?",
+"20",
+"10",
+"30",
+"Error"
+],
+[
+"If x = [10, 20, 30], what is x[-1]?",
+"30",
+"10",
+"20",
+"Error"
+],
+[
+"Taking a part of a list, such as x[1:3], is called:",
+"Slicing",
+"Casting",
+"Looping",
+"Concatenating"
+],
+[
+"If x = [5, 6, 7, 8], what is x[1:3]?",
+"[6, 7]",
+"[5, 6, 7]",
+"[6, 7, 8]",
+"[5, 6]"
+],
+[
+"Which method adds an item at the end of a list?",
+"append()",
+"remove()",
+"pop()",
+"sort()"
+],
+[
+"Which method removes a given value from a list?",
+"remove()",
+"append()",
+"insert()",
+"count()"
+],
+[
+"Which operator checks whether a value is present in a list?",
+"in",
+"==",
+"=",
+"has"
+],
+[
+"What does 5 not in [1, 2, 3] return?",
+"True",
+"False",
+"5",
+"Error"
+]
+]
+],
+[
+"Conditional Statements",
+[
+[
+"Which keyword is used to check a condition?",
+"if",
+"for",
+"def",
+"import"
+],
+[
+"Which keyword checks another condition when the first one is false?",
+"elif",
+"then",
+"elseif",
+"switch"
+],
+[
+"The else block runs when:",
+"All previous conditions are False",
+"The first condition is True",
+"A loop starts",
+"An import fails"
+],
+[
+"Which symbol must end an if statement line?",
+":",
+";",
+".",
+","
+],
+[
+"Which operator compares two values for equality?",
+"==",
+"=",
+"!=",
+":="
+],
+[
+"If marks = 75, what does print(\"Pass\" if marks >= 40 else \"Fail\") show?",
+"Pass",
+"Fail",
+"75",
+"True"
+],
+[
+"If n = 7, what does print(\"Even\" if n % 2 == 0 else \"Odd\") show?",
+"Odd",
+"Even",
+"1",
+"False"
+],
+[
+"What does the % operator give?",
+"Remainder of a division",
+"Percentage sign only",
+"Quotient of a division",
+"Power of a number"
+],
+[
+"Which condition is True when num is divisible by 7?",
+"num % 7 == 0",
+"num / 7 == 0",
+"num % 7 == 7",
+"num // 7 == 0"
+],
+[
+"How many else blocks can one if statement have?",
+"At most one",
+"Exactly two",
+"Any number",
+"At least three"
+]
+]
+],
+[
+"Loops",
+[
+[
+"Which loop is normally used when the number of repetitions is known?",
+"for",
+"while",
+"if",
+"def"
+],
+[
+"A while loop continues as long as its condition is:",
+"True",
+"False",
+"Zero",
+"Empty"
+],
+[
+"Which statement stops a loop completely?",
+"break",
+"continue",
+"pass",
+"return to start"
+],
+[
+"Which statement skips the rest of the current iteration?",
+"continue",
+"break",
+"stop",
+"exit loop"
+],
+[
+"What numbers does range(5) produce?",
+"0 to 4",
+"1 to 5",
+"0 to 5",
+"1 to 4"
+],
+[
+"What numbers does range(1, 11) produce?",
+"1 to 10",
+"1 to 11",
+"0 to 10",
+"0 to 11"
+],
+[
+"How many times does for i in range(3): run?",
+"3",
+"2",
+"4",
+"1"
+],
+[
+"A loop whose condition never becomes False is called:",
+"An infinite loop",
+"A nested loop",
+"A broken loop",
+"An empty loop"
+],
+[
+"A loop written inside another loop is called a:",
+"Nested loop",
+"Infinite loop",
+"Double function",
+"Slice"
+],
+[
+"What is the output of print(list(range(2, 8, 2)))?",
+"[2, 4, 6]",
+"[2, 4, 6, 8]",
+"[2, 8, 2]",
+"[4, 6, 8]"
+]
+]
+],
+[
+"Functions",
+[
+[
+"Which keyword is used to define a function?",
+"def",
+"function",
+"define",
+"fun"
+],
+[
+"A function runs when it is:",
+"Called",
+"Commented",
+"Indented",
+"Saved"
+],
+[
+"What does the return statement do?",
+"Sends a value back to the caller",
+"Always prints on screen",
+"Restarts the function",
+"Declares a variable"
+],
+[
+"A variable created inside a function is normally:",
+"Local",
+"Global",
+"Permanent",
+"Static"
+],
+[
+"A variable defined outside all functions is called:",
+"Global",
+"Local",
+"Private",
+"Temporary"
+],
+[
+"The value given to a parameter if no argument is passed is called a:",
+"Default argument",
+"Return value",
+"Keyword error",
+"Local index"
+],
+[
+"Values passed to a function when calling it are called:",
+"Arguments",
+"Comments",
+"Modules",
+"Operators"
+],
+[
+"Which is a built-in function in Python?",
+"print()",
+"draw_my_star()",
+"my_sum()",
+"find_grade()"
+],
+[
+"If a function has no return statement, it returns:",
+"None",
+"0",
+"False",
+"An error"
+],
+[
+"For def add(a, b=5): return a + b, what is add(2)?",
+"7",
+"2",
+"5",
+"Error"
+]
+]
+],
+[
+"Turtle Graphics & Libraries",
+[
+[
+"Which Python library is used to draw simple shapes?",
+"turtle",
+"math",
+"random",
+"sys"
+],
+[
+"Which statement loads the turtle library?",
+"import turtle",
+"include turtle",
+"using turtle",
+"load turtle"
+],
+[
+"Which turtle command moves the pen ahead?",
+"forward()",
+"back()",
+"left()",
+"right()"
+],
+[
+"Which turtle command turns the turtle anticlockwise?",
+"left()",
+"right()",
+"back()",
+"forward()"
+],
+[
+"Which turtle command draws a circle?",
+"circle()",
+"round()",
+"oval_box()",
+"dot_line()"
+],
+[
+"To draw a square, the turtle turns by how many degrees at each corner?",
+"90",
+"45",
+"60",
+"120"
+],
+[
+"To draw an equilateral triangle, the turtle turns by how many degrees at each corner?",
+"120",
+"60",
+"90",
+"180"
+],
+[
+"How many sides must be drawn for a rectangle?",
+"4",
+"3",
+"5",
+"6"
+],
+[
+"Which library is commonly used to read and write Excel files?",
+"pandas",
+"turtle",
+"tkinter",
+"pygame"
+],
+[
+"Which pandas function reads an Excel file?",
+"read_excel()",
+"open_xls()",
+"load_sheet()",
+"input_excel()"
+],
+[
+"Which method writes a pandas DataFrame to an Excel file?",
+"to_excel()",
+"write_excel()",
+"save_book()",
+"export_xls()"
+],
+[
+"Which library is mainly used for numerical computing?",
+"NumPy",
+"Django",
+"Tkinter",
+"Turtle"
+],
+[
+"Which library is mainly used for plotting graphs?",
+"Matplotlib",
+"Django",
+"PyGame",
+"Tkinter"
+],
+[
+"Which is a Python web development framework?",
+"Django",
+"NumPy",
+"PyGame",
+"pandas"
+],
+[
+"Which library is used to make desktop GUI windows?",
+"Tkinter",
+"NumPy",
+"pandas",
+"Django"
+],
+[
+"Which library is designed for making games?",
+"PyGame",
+"pandas",
+"NumPy",
+"Django"
+],
+[
+"Which version of Python runs on microcontrollers?",
+"MicroPython",
+"Django",
+"Matplotlib",
+"NumPy"
+],
+[
+"In a pandas table, data is arranged in:",
+"Rows and columns",
+"Only one letter",
+"Pixels only",
+"Sound waves"
+],
+[
+"Which turtle command moves the turtle backwards?",
+"back()",
+"forward()",
+"left()",
+"circle()"
+],
+[
+"Which turtle command lifts the pen so that moving does not draw?",
+"penup()",
+"pendown()",
+"forward()",
+"begin_fill()"
+]
+]
+]
+];
+const form=document.getElementById('quiz'),all=[];
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  form.textContent='';form.classList.remove('done');all.length=0;
+  SECTIONS.forEach(([title,list],s)=>{
+    form.append(el('h2','',title));
+    list.forEach(([text,answer,...wrong])=>{
+      const n=all.length,card=el('div','q'),h=el('h3'),opts=[];
+      card.id='q'+(n+1);card.setAttribute('role','radiogroup');card.setAttribute('aria-label','Question '+(n+1));
+      h.append(el('span','num',n+1),text);card.append(h);
+      shuffle([answer,...wrong]).forEach((o,i)=>{
+        const label=el('label','opt'),input=el('input');
+        input.type='radio';input.name='q'+n;input.value=o;
+        label.append(input,el('span','','ABCD'[i]+') '+o));card.append(label);opts.push({label,input,text:o});
+      });
+      form.append(card);all.push({s,answer,card,opts});
+    });
+  });
+  update();
+}
+const attempted=()=>all.filter(q=>q.opts.some(o=>o.input.checked)).length;
+function update(){
+  const a=attempted();
+  document.getElementById('progress').textContent='Attempted '+a+' of '+all.length;
+  document.getElementById('fill').style.width=(a/all.length*100)+'%';
+}
+function submitQuiz(){
+  let right=0,bad=0,skip=0;
+  const per=SECTIONS.map(([title,list])=>({title,total:list.length,right:0}));
+  form.classList.add('done');
+  all.forEach(q=>{
+    const mine=q.opts.find(o=>o.input.checked);
+    q.opts.forEach(o=>{o.input.disabled=true;if(o.text===q.answer)o.label.classList.add('right')});
+    const letter='ABCD'[q.opts.findIndex(o=>o.text===q.answer)];
+    let msg,cls;
+    if(!mine){skip++;cls='skip';msg='⚠ Skipped. Correct answer: '+letter+') '+q.answer}
+    else if(mine.text===q.answer){right++;per[q.s].right++;cls='good';msg='✔ Correct'}
+    else{bad++;cls='wrong';mine.label.classList.add('mine-wrong');msg='✘ Incorrect. Correct answer: '+letter+') '+q.answer}
+    q.card.append(el('div','fb '+cls,msg));
+  });
+  showResult(right,bad,skip,per);
+}
+function showResult(right,bad,skip,per){
+  const box=document.getElementById('result'),total=all.length,pct=Math.round(right/total*100);
+  const name=document.getElementById('name').value.trim();
+  box.textContent='';
+  box.append(el('h3','',name?'Result of '+name:'Your Result'));
+  const sc=el('div','',right+' / '+total);sc.id='score';box.append(sc);
+  box.append(el('p','',pct+'% · '+(pct>=80?'Excellent work!':pct>=60?'Good, keep it up!':pct>=40?'Fair. Review the red answers.':'Keep practising. You can do it!')));
+  const stats=el('div','stats');
+  [['Total MCQs',total,''],['Attempted',right+bad,''],['Skipped',skip,'skip'],['Correct',right,'good'],['Incorrect',bad,'wrong']].forEach(([l,v,c])=>{
+    const d=el('div','stat '+c,l);d.prepend(el('b','',v));stats.append(d);
+  });
+  box.append(stats);
+  const table=el('table');
+  [['Topic','Correct'],...per.map(p=>[p.title,p.right+' / '+p.total])].forEach((r,i)=>{
+    const tr=el('tr');r.forEach(c=>tr.append(el(i?'td':'th','',c)));table.append(tr);
+  });
+  box.append(table,el('p','','Scroll down to check your answers.'));
+  box.style.display='block';
+  document.getElementById('intro').hidden=true;
+  document.getElementById('submit').hidden=true;
+  document.getElementById('retry').hidden=false;
+  box.scrollIntoView();
+}
+form.addEventListener('change',update);
+form.addEventListener('submit',e=>e.preventDefault());
+document.getElementById('submit').addEventListener('click',submitQuiz);
+document.getElementById('retry').addEventListener('click',()=>{
+  build();
+  document.getElementById('result').style.display='none';
+  document.getElementById('intro').hidden=false;
+  document.getElementById('submit').hidden=false;
+  document.getElementById('retry').hidden=true;
+  window.scrollTo(0,0);
+});
+window.addEventListener('beforeunload',e=>{if(attempted()&&!form.classList.contains('done')){e.preventDefault();e.returnValue=''}});
+build();
+</script>
+</body>
+</html>
